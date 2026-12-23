@@ -5,6 +5,7 @@ from __future__ import annotations
 import math
 from collections import defaultdict
 from functools import lru_cache
+from itertools import groupby
 
 from recaman import UP_BLOCKED, generate
 
@@ -30,7 +31,7 @@ def _predict(table: dict[object, float], fallback: float, value: object) -> floa
 
 
 def _log_loss(targets: list[int], probabilities: list[float]) -> float:
-    return -sum(
+    return -math.fsum(
         target * math.log(probability) + (1 - target) * math.log(1 - probability)
         for target, probability in zip(targets, probabilities)
     ) / len(targets)
@@ -58,13 +59,18 @@ def _average_precision(targets: list[int], scores: list[float]) -> float:
     positives = sum(targets)
     if not positives:
         return 0.0
-    ranked = sorted(zip(scores, targets), reverse=True)
-    found = 0
+    # Average precision at distinct score thresholds. Sorting (score, label)
+    # pairs in reverse order would use the true label to break tied scores.
+    ranked = sorted(zip(scores, targets), key=lambda pair: pair[0], reverse=True)
+    found = seen = 0
     precision_sum = 0.0
-    for rank, (_, target) in enumerate(ranked, start=1):
-        if target:
-            found += 1
-            precision_sum += found / rank
+    for _, group in groupby(ranked, key=lambda pair: pair[0]):
+        new_positives = 0
+        for _, target in group:
+            seen += 1
+            new_positives += target
+        found += new_positives
+        precision_sum += new_positives * (found / seen)
     return precision_sum / positives
 
 
@@ -85,7 +91,7 @@ def _metrics(
         "recall": true_positives / positives if positives else 0.0,
         "log_loss": loss,
         "bits_per_step": loss / math.log(2),
-        "brier": sum((probability - target) ** 2 for target, probability in zip(targets, probabilities)) / len(targets),
+        "brier": math.fsum((probability - target) ** 2 for target, probability in zip(targets, probabilities)) / len(targets),
     }
     if previous_bits is not None:
         slip_targets = [int(target == previous) for target, previous in zip(targets, previous_bits)]
@@ -379,14 +385,15 @@ def evaluate_weekly_league(
 ) -> dict:
     """Select a tower challenger on validation, then judge it on a sealed future block."""
     steps = max(30_000, min(int(steps), 500_000))
+    # Step 1 has no previous bit. Report exactly the slices used below.
+    train_end = int((steps - 1) * 0.6)
+    validation_end = int((steps - 1) * 0.8)
     validation_rows = []
     chosen: tuple[int, int] | None = None
     chosen_validation_bits = float("inf")
     chosen_records: list[dict] | None = None
     for base, modulus in candidates:
         records = _records(steps, base, modulus)
-        train_end = int(len(records) * 0.6)
-        validation_end = int(len(records) * 0.8)
         train = records[:train_end]
         validation = records[train_end:validation_end]
         table, fallback = _fit_table(train, "phase_tower_key")
@@ -410,9 +417,8 @@ def evaluate_weekly_league(
     if chosen is None or chosen_records is None:
         raise RuntimeError("weekly challenger search produced no candidates")
 
-    fit_end = int(len(chosen_records) * 0.8)
-    fit = chosen_records[:fit_end]
-    test = chosen_records[fit_end:]
+    fit = chosen_records[:validation_end]
+    test = chosen_records[validation_end:]
     targets = [int(row["target"]) for row in test]
     previous_bits = [int(row["previous_bit"]) for row in test]
 
@@ -433,8 +439,8 @@ def evaluate_weekly_league(
     return {
         "steps": steps,
         "protocol": "60% fit / 20% challenger selection / 20% sealed promotion test",
-        "train_steps": int((steps - 1) * 0.6),
-        "validation_steps": int((steps - 1) * 0.2),
+        "train_steps": train_end,
+        "validation_steps": validation_end - train_end,
         "test_steps": len(test),
         "primary_metric": "bits per step on sealed final block",
         "promotion_margin_required": 0.0005,

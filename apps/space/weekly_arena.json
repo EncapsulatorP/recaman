@@ -9,7 +9,7 @@
       "log_loss": 0.019281763882137256,
       "modulus": 97,
       "name": "Tower-augmented challenger",
-      "phase_slip_ap": 0.3338651096659839,
+      "phase_slip_ap": 0.2490809519726143,
       "phase_slip_rate": 0.0042,
       "precision": 0.9939255128460466,
       "recall": 0.9981499074953748
@@ -21,7 +21,7 @@
       "brier": 0.003358503107486999,
       "log_loss": 0.018837502045802767,
       "name": "Phase-slip hunter",
-      "phase_slip_ap": 0.41744460133727024,
+      "phase_slip_ap": 0.2520923766859558,
       "phase_slip_rate": 0.0042,
       "precision": 0.9939255128460466,
       "recall": 0.9981499074953748
@@ -45,7 +45,7 @@
         "brier": 0.018752243986626435,
         "log_loss": 0.0632796183253278,
         "modulus": 97,
-        "phase_slip_ap": 0.21159996818593646,
+        "phase_slip_ap": 0.15281685715874518,
         "phase_slip_rate": 0.005625,
         "precision": 0.9387351778656127,
         "recall": 0.9974501274936253
@@ -58,7 +58,7 @@
         "brier": 0.01875527942468306,
         "log_loss": 0.06328843175497488,
         "modulus": 210,
-        "phase_slip_ap": 0.21159996818593646,
+        "phase_slip_ap": 0.15281685715874518,
         "phase_slip_rate": 0.005625,
         "precision": 0.9387351778656127,
         "recall": 0.9974501274936253
@@ -71,7 +71,7 @@
         "brier": 0.018756208863705503,
         "log_loss": 0.0632902913865626,
         "modulus": 256,
-        "phase_slip_ap": 0.21159996818593646,
+        "phase_slip_ap": 0.15281685715874518,
         "phase_slip_rate": 0.005625,
         "precision": 0.9387351778656127,
         "recall": 0.9974501274936253
@@ -84,7 +84,7 @@
         "brier": 0.01875527942468306,
         "log_loss": 0.06328843175497488,
         "modulus": 420,
-        "phase_slip_ap": 0.21159996818593646,
+        "phase_slip_ap": 0.15281685715874518,
         "phase_slip_rate": 0.005625,
         "precision": 0.9387351778656127,
         "recall": 0.9974501274936253
@@ -97,13 +97,13 @@
         "brier": 0.01876177962865462,
         "log_loss": 0.06361552114018348,
         "modulus": 997,
-        "phase_slip_ap": 0.14319376146377694,
+        "phase_slip_ap": 0.11108502496929712,
         "phase_slip_rate": 0.005625,
         "precision": 0.9387351778656127,
         "recall": 0.9974501274936253
       }
     ],
-    "validation_steps": 39999
+    "validation_steps": 40000
   },
   "season": 1
 }
