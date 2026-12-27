@@ -29,6 +29,7 @@ measurements, and explicit limits on every claim.
 | --- | --- |
 | Learn the rule and the two meanings of obstruction | [Concepts and scope](Concepts-and-Scope.md) |
 | See the strongest positive and negative results | [Findings](Findings.md) |
+| Follow the five temporary holes and check the Lean results | [Five holes](Findings.md#five-temporary-holes-in-a-finite-band) |
 | Audit what the catalogue does—and does not—establish | [Data and provenance](Data-and-Provenance.md) |
 | Understand the experimental designs | [Methods and validation](Methods-and-Validation.md) |
 | Set up the environment and rerun work | [Reproducing the research](Reproducing-the-Research.md) |

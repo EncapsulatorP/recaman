@@ -11,6 +11,7 @@
 ├── README.md               concise project landing page
 ├── obstructions.txt        value-side catalogue
 ├── run_all.py              experiment orchestrator
+├── lean/                   interval-jump proofs and five-hole certificates
 ├── scripts/                research and generation scripts
 ├── outputs/                saved measurements and figures
 ├── apps/

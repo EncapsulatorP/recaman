@@ -1,0 +1,19 @@
+name = "recaman"
+defaultTargets = ["Band", "Small"]
+
+[[lean_lib]]
+name = "Jump"
+roots = ["RecamanReturns", "Tree", "Runner", "SnapshotCheck"]
+precompileModules = true
+
+[[lean_lib]]
+name = "FiveHits"
+
+[[lean_lib]]
+name = "BandSeed"
+
+[[lean_lib]]
+name = "Band"
+
+[[lean_lib]]
+name = "Small"

@@ -4,8 +4,19 @@
 [Data](Data-and-Provenance.md) · [Methods](Methods-and-Validation.md) ·
 [Reproduce](Reproducing-the-Research.md)
 
-The strongest conclusions are empirical. Values below come from checked-in
-catalogues and saved result files; they are not asymptotic proofs.
+## Five temporary holes in a finite band
+
+The positive integers through 10,163 have exactly the same five holes from
+step 325,374,625,245 through step 394,178,473,629,475, inclusive. They
+fill in the order 9,168, 8,076, 2,991, 2,520 and 2,406. The last arrival
+completes this band at step 394,178,473,633,984.
+
+[The hole thread and tables](https://github.com/EncapsulatorP/recaman/tree/main/outputs/five_holes)
+explain the role of the two alternating tracks. The
+[Lean project](https://github.com/EncapsulatorP/recaman/tree/main/lean)
+proves the jumps from the recurrence and uses compiled evaluation for the
+large finite checks. No snapshot is supplied. The separate catalogue
+results below are empirical.
 
 ## Value side: catalogued holes
 
