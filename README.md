@@ -19,12 +19,27 @@ The repository tests whether persistent gaps have detectable structure,
 whether blocked moves can be predicted without temporal leakage, and which
 patterns survive honest validation.
 
-> **Research status:** this is empirical work, not a proof that any integer is
-> absent forever. Here, a *catalogued hole* means membership in
+> **Research status:** the project combines empirical results with finite Lean
+> proofs. Whether any integer stays absent forever remains open.
+> Here, a *catalogued hole* means membership in
 > [`obstructions.txt`](obstructions.txt). The catalogue is evidence for
 > candidate absolute obstructions. It is Benjamin Chaffin's published list of
 > holes below `2^32` after computing beyond `10^612` terms; that result is a
 > verified frontier, not a resumable checkpoint included in this repository.
+
+## The five holes below 10,164
+
+Exactly 9,168, 8,076, 2,991, 2,520 and 2,406 remain open at step 10¹⁴.
+They first appear in that order within 4,508 steps of one another. The
+last arrives at step **394,178,473,633,984**, completing this band.
+
+[Follow the hole thread](outputs/five_holes/README.md) · [Check the Lean proof](lean/README.md) · [View the exact intervals](outputs/five_holes/intervals.csv)
+
+The proof starts at zero and checks whole alternating runs. The general jump
+proof and the example for 19 use standard Lean proofs and kernel reduction.
+The five large first visits use compiled Lean evaluation. The two trust
+levels are documented separately. This finite band is distinct from the
+obstruction catalogue below.
 
 ## Two questions, two meanings
 
@@ -119,6 +134,7 @@ results and generated assets are listed in
 | --- | --- |
 | [`obstructions.txt`](obstructions.txt) | Catalogued value-side holes and ranges |
 | [`scripts/`](scripts/) | Generators, feature searches, validators, and plots |
+| [`lean/`](lean/) | Return criterion, interval checker and first-visit proofs |
 | [`outputs/`](outputs/) | Saved measurements and generated figures |
 | [`apps/`](apps/) | Three separate Gradio explorers |
 | [`supporting_docs/`](supporting_docs/) | Extended mathematical notes and papers |

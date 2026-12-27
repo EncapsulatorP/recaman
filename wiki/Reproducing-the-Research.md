@@ -38,6 +38,27 @@ python run_all.py --dry-run
 The dry run lists the experiment pipeline without starting the expensive
 steps.
 
+## Check the five holes
+
+The lightweight table checks use only the Python standard library.
+
+```sh
+python3 tests/test_five_holes.py
+```
+
+For the proof, use Lean 4.19.0 and Lake. No CSVs or C++ results are read.
+
+```sh
+cd lean
+lake build
+lake env lean Audit.lean
+cd ..
+```
+
+The [proof guide](https://github.com/EncapsulatorP/recaman/tree/main/lean)
+separates the kernel checks for 19 from the compiler-assisted evaluations
+for the large first visits. The Linux reference run took several minutes.
+
 ## Reproduce focused results
 
 ### Deep-obstruction frequency by multiplicative scale
